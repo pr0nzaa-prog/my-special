@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>بۆ خۆشەویستەکەم</title>
+    <style>
+        /* دیزاینی گشتی */
+        body { 
+            background-color: #ffebf0; 
+            font-family: 'Segoe UI', Tahoma, sans-serif; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            overflow-x: hidden; 
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* ئەنیمەیشنی دڵی باران */
+        .heart-rain { position: fixed; top: -50px; color: #ffb6c1; font-size: 20px; animation: rain linear infinite; pointer-events: none; }
+        @keyframes rain { to { transform: translateY(110vh); } }
+
+        /* دیزاینی بۆکسەکان */
+        .card { 
+            background: white; 
+            border: 3px solid #722f37; 
+            border-radius: 20px; 
+            padding: 25px; 
+            margin: 20px; 
+            box-shadow: 0px 5px 15px rgba(255, 105, 180, 0.3); 
+            text-align: center; 
+            width: 90%; 
+            max-width: 400px; 
+        }
+
+        /* ئەنیمەیشنی GIF - گەورە و بچووکبوون */
+        .gif-style { 
+            width: 180px; 
+            border-radius: 15px; 
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.2); 
+            animation: pulse 2s infinite ease-in-out; 
+        }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+        /* دیزاینی باڵۆنەکان */
+        .balloon { position: fixed; bottom: -50px; font-size: 30px; animation: flyUp 5s linear forwards; z-index: 999; }
+        @keyframes flyUp { to { transform: translateY(-110vh); } }
+
+        /* ✨ گۆڕانکاری لێرەدایە: دیزاینی بۆکسە شاراوەکە بۆ ئەوەی بێتە ناوەڕاستی شاشەکە */
+        #hiddenBox {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000; /* بۆ ئەوەی بکەوێتە سەر هەموو شتەکانی تر */
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.3);
+            display: none; /* لە سەرەتادا شاراوەیە */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <img src="yoya.gif" class="gif-style" alt="Love">
+    </div>
+
+    <div class="card">
+        <h2>🥹❤️‍🔥خۆشەویستم</h2>
+        <p> تۆ جوانتریین شتی ژیانمی😭💋💍 </p>
+    </div>
+
+    <div class="card">
+        <img src="shizo.gif" class="gif-style" alt="Cute">
+    </div>
+
+    <div class="card" onclick="launchBalloons()" style="cursor:pointer;">
+        <p> کلیك لە وێنەکە بکە ئەزیزم🥹 </p>
+        <img src="casca.gif" style="width: 80px;" alt="Click">
+    </div>
+
+    <!-- بۆکسە شاراوەکە کە ئێستا ڕێک دێتە ناوەڕاستی شاشەکە کاتێک کلیک دەکرێت -->
+    <div id="hiddenBox" class="card">
+        <img src="ute.jpg" class="gif-style" alt="Surprise">
+        <h2>هیچ شتێک بەقەد تۆ گرنگ نییە لەلام،تۆ دونیا جوانەکەی منی🥹💍👑💐❤️‍🔥</h2>
+      
+    </div>
+
+    <script>
+        // دروستکردنی بارانی دڵ
+        function createHeart() {
+            const h = document.createElement('div'); 
+            h.innerHTML = '❤️'; 
+            h.className = 'heart-rain';
+            h.style.left = Math.random() * 100 + 'vw'; 
+            h.style.animationDuration = Math.random() * 3 + 3 + 's';
+            document.body.appendChild(h); 
+            setTimeout(() => h.remove(), 6000);
+        }
+        setInterval(createHeart, 400);
+
+        // دروستکردنی باڵۆنەکان و دەرخستنی بۆکسەکە
+        function launchBalloons() {
+            // پیشاندانی بۆکسەکە ڕێک لە ناوەڕاستی شاشەدا
+            document.getElementById('hiddenBox').style.display = 'block';
+            
+            for(let i=0; i<15; i++) {
+                const b = document.createElement('div'); 
+                b.innerHTML = '🎈'; 
+                b.className = 'balloon';
+                b.style.left = Math.random() * 100 + 'vw';
+                b.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(b);
+                setTimeout(() => b.remove(), 6000);
+            }
+        }
+    </script>
+</body>
+</html>
